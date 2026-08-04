@@ -1,0 +1,93 @@
+/* 4.1 - Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 4.2 - Centralizar tudo na tela */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #1c65d3;
+    font-family: Arial, sans-serif;
+}
+
+/* 4.3 - A caixinha branca do formulário */
+.form-container {
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 4.4 - Organizar os campos em coluna */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* 4.5 - Estado inicial invisível (para o GSAP animar a entrada) */
+form input,
+#entrar {
+    opacity: 0;
+    transform: translateY(50px);
+}
+
+/* 4.6 - Os campos de digitação */
+input[type="text"],
+input[type="password"] {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+/* 4.7 - O efeito ao clicar no campo (foco) */
+input[type="text"]:focus,
+input[type="password"]:focus {
+    transform: scale(1.05);
+    border-color: #6C63FF;
+    outline: none;
+}
+
+/* 4.8 - O botão */
+button {
+    position: relative;
+    padding: 10px 16px;
+    font-size: 16px;
+    color: #fff;
+    background-color: #6C63FF;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 4.9 - Estado "carregando" + o spinner girando */
+button.loading #texto-botao {
+    visibility: hidden;
+}
+
+button.loading::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 2px solid white;
+    border-top: 2px solid transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
